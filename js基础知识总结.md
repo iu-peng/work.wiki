@@ -22,7 +22,7 @@
     *  放在`body`中时则不需要，只是尽量把标签放在body标签将结束的位置。
 
 - #### 通过外部引进`script`标签。如：
-    ```
+    ```javascript
     <script src="./test.js"></script>
     ```
     **注意:script使用了src，写在这对script标签中的代码不执行**
@@ -31,7 +31,7 @@
 
 - #### 通过id获取元素：仅有此一种方法。
 
-    ```
+    ```javascript
     document.getElementById('id名字')
     ```
     **注意:id名字一定要加上双引号或者单引号**
@@ -87,13 +87,13 @@
     
     * 1、querySelector
     
-    ```
+    ```javascript
     var oP = document.querySelector('css选择器');
     ```
     
     获取的是当前文档中的第一个符合条件的元素。如：
     
-    ```
+    ```javascript
     var oLi = document.querySelector('.list li');
     ```
     
@@ -101,11 +101,11 @@
 
     * 2、querySelectorAll
     
-    ```
+    ```javascript
     var oP = document.querySelectorAll('css选择器');
     ```
     获取的是当前文档中的所有符合条件的元素。如：
-    ```
+    ```javascript
     var oLi = document.querySelectorAll('.list li');
     ```
     获取的是.list 元素下的所有的 li。---------->获取到的是一组元素。
@@ -238,7 +238,7 @@
 > continue：跳过本次循环。不会终止，然后继续下次循环。
 
 #### 9.1 for循环套for循环
-```
+```javascript
  for( var i=1; i<10; i++ ){
  	str += '<div>'
  	for( var j=1; j<=i; j++ ){
@@ -255,7 +255,7 @@
 #### 9.2 for循环中函数变量与for中变量不协调
 
 for循环中嵌套一个别的函数或者嵌套一个不是for循环的东西时，函数中的变量i指的是外层for循环执行完之后的i的取值，相当于函数调用的是for循环之外的值，是一个固定的值。
-```
+```javascript
 for( var i = 0;i<4;i++){
 	aBtn[i].onclick = function(){
 		console.log(i)
@@ -282,7 +282,7 @@ for( var i = 0;i<4;i++){
 
 在文档加载后直接调用的函数，this指向window；
     
-```
+```javascript
 function fn(){
 	console.log(this)
 }
@@ -307,7 +307,7 @@ function fn(){
     
 **模拟多选：**
 
-```
+```javascript
 for( var i=0; i<aBtn.length; i++ ){ //每次按钮点击用for循环
 	aBtn[i].onOff = false; //给每个按钮添加自定义属性onOff，
 	aBtn[i].onclick = function(){ //每一次点击的效果
@@ -378,7 +378,7 @@ for( var i=0; i<aBtn.length; i++ ){ //每次按钮点击用for循环
 
 > 判断条件 ? 条件满足执行的代码 : 不满足执行的代码
 
-```
+```javascript
 var n = 0;
 var m = n == 0? 1: 'abc';
 ```
@@ -396,7 +396,7 @@ var m = n == 0? 1: 'abc';
 
 #### 14.1 语法
 
-```
+```javascript
 function [函数名](参数1，参数2，参数3，···){
     函数体 代码块
     [return 值] //可写可不写
@@ -553,7 +553,7 @@ function [函数名](参数1，参数2，参数3，···){
 
 > 简便方法：
 
-```
+```javascript
     console.log((20/4.1))  //4.878048780487806
 	console.log((20/4.1)|0)//取整型数类似parseInt --4
 	console.log(~~(20/4.1))//取整型数类似parseInt --4
@@ -658,7 +658,7 @@ function [函数名](参数1，参数2，参数3，···){
 ### 25 字符串解析成代码运行
 > eval(aBox.value)
 
-```
+```javascript
 <textarea id="code"></textarea>
 <input type="button" id="btn" value="运行代码" />
 <script>
@@ -675,7 +675,7 @@ function [函数名](参数1，参数2，参数3，···){
 缺点：
 1. forEach不能选择从哪个位置开始循环。
 2. 不能停止break和跳过continue
-```
+```javascript
 //语法
 arr.forEach(function(item,index,array){
 	console.log(item,index,array)
@@ -683,7 +683,7 @@ arr.forEach(function(item,index,array){
 ```
 通过参数2可以改变forEach中this的指向
 #### 自己封装：
-```
+```javascript
 var arr = [1,2,3,4,5,6];
 function foreach(arry,callback){
 	for(var i=0; i<arr.length; i++){
@@ -723,7 +723,7 @@ unshift的返回值是数组添加内容之后的长度。
 
 ### 7 arr.map(回调函数)
 该方法会把回调函数执行结果拼成一个数组。返回该数组
-```
+```javascript
 var maps = arr.map(function(item){
 	return `<li>${item}</li>`
 //返回的是一个数组，将每一次执行完回调函数的值添加到这个数组的对应的位置
@@ -735,13 +735,13 @@ list.innerHTML = maps.join('');
 
 ### 8 arr.filter(回调函数)
 回调函数的返回值为true，那么就把循环到的这一项放到新数组中，在回调函数中，放入条件return 条件；将满足条件的项重新组成一个新的数组。并返回。
-```
+```javascript
 var arred = arr.filter(function(item){
 	return item.age>25;
 })
 ```
 ### 9 arr.concat();连接一个多个数组
-```
+```javascript
 var arr1 = [1,2,3]
 var arr2 = [4,5,6]
 var newarr = arr1.concat(arr2,['a','b'],'miaov')
@@ -750,7 +750,7 @@ var newarr = arr1.concat(arr2,['a','b'],'miaov')
 括号中没有参数时，返回的是arr1，但是不是arr1，而是一个新数组
 
 ### 10 arr.reverse();颠倒数组，翻转数组
-```
+```javascript
 var arr3 = [1,2,3,4]
 console.log(arr3.reverse())
 //[4, 3, 2, 1]
@@ -759,7 +759,7 @@ console.log(arr3.reverse())
 
 ### 11 arr.slice(参数1，参数2);截取指定位置的数组
 
-```
+```javascript
 var arr4 = [1,2,3,4]
 console.log(arr4.slice())//[1, 2, 3, 4]
 console.log(arr4.slice(1,3))//[2, 3]
@@ -778,7 +778,7 @@ console.log(arr4)//[1, 2, 3, 4]
 参数1开始位置，参数2截取个数，参数3是替换的值；可以为多个
 
     会改变原来数组的值，分情况：1参数为空 2参数正常两个 3参数为一个 4参数为三个
-```
+```javascript
 	var arr5 = [1,2,3,4,5,6]
 	
 	console.log(arr5.splice())
@@ -810,7 +810,7 @@ console.log(arr4)//[1, 2, 3, 4]
 ### 13 数组的静态方法from，isArray
 
 * 将类数组（可循环对象）转为数组Array.from(类数组)
-```
+```javascript
 var lis = document.getElementsByTagName('li')//lis为类数组
 var lisarr = Array.from(lis)//转为数组
 lisarr.push(1)
